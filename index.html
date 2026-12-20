@@ -1,40 +1,140 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html>
 <head>
+  <base target="_top">
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <title>СНТ «КП Вайя» — Портал собственника</title>
-  <link rel="manifest" href="manifest.json?v=4">
-  <link rel="icon" type="image/png" sizes="512x512" href="Logo.png?v=4">
-  <link rel="apple-touch-icon" sizes="512x512" href="Logo.png?v=4">
-  <meta name="theme-color" content="#1b5e20">
+  <link id="favIcon" rel="icon" type="image/png" href="">
+  <link id="appleIcon" rel="apple-touch-icon" href="">
   <style>
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #1b5e20;
-    }
-    iframe {
-      border: none;
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
+    * { box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #eef2f5; margin: 0; padding: 0 0 70px 0; color: #222; }
+    .header { background: #1b5e20; color: #fff; padding: 12px 16px; display: flex; align-items: center; justify-content: center; gap: 12px; }
+    .header-logo { width: 42px; height: 42px; border-radius: 10px; background: #fff; padding: 3px; object-fit: contain; }
+    .header-text { text-align: left; }
+    .container { max-width: 640px; margin: 14px auto; padding: 0 12px; }
+    .card { background: #fff; border-radius: 12px; padding: 18px; margin-bottom: 14px; box-shadow: 0 1px 6px rgba(0,0,0,0.07); }
+    .news-item { border-left: 4px solid #2e7d32; padding-left: 12px; margin-bottom: 16px; }
+    .news-item.imp { border-left-color: #d32f2f; background: #fff8f8; padding: 10px 12px; }
+    .news-date { font-size: 12px; color: #777; }
+    .news-title { font-size: 16px; font-weight: bold; margin: 4px 0 6px 0; }
+    .news-body { font-size: 14px; line-height: 1.45; white-space: pre-line; }
+    h3 { margin: 18px 0 8px 0; font-size: 15px; color: #1b5e20; border-bottom: 2px solid #e8f5e9; padding-bottom: 4px; }
+    label { display: block; font-size: 13px; color: #555; margin: 10px 0 4px 0; font-weight: bold; }
+    input { width: 100%; padding: 11px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px; }
+    .btn { width: 100%; padding: 12px; background: #2e7d32; color: #fff; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 12px; }
+    .btn:disabled { background: #9e9e9e; }
+    .btn-out { background: #f1f3f4; color: #444; font-size: 13px; padding: 7px 12px; width: auto; margin-top: 0; }
+    .err { color: #c62828; background: #ffebee; padding: 10px; border-radius: 8px; margin-top: 12px; font-size: 14px; display: none; }
+    .badge { padding: 11px; border-radius: 8px; font-size: 16px; font-weight: bold; text-align: center; margin: 10px 0; }
+    .debt { background: #ffebee; color: #b71c1c; border: 1px solid #ffcdd2; }
+    .ok { background: #e8f5e9; color: #1b5e20; border: 1px solid #c8e6c9; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+    th, td { border-bottom: 1px solid #eee; padding: 7px 5px; text-align: left; vertical-align: top; }
+    th { background: #f8f9fa; color: #555; }
+    .qr-box { text-align: center; margin-top: 12px; padding: 12px; background: #fafafa; border-radius: 8px; border: 1px dashed #ccc; }
+    .tabbar { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #ddd; display: flex; z-index: 20; }
+    .tab { flex: 1; text-align: center; padding: 10px 4px; font-size: 12px; color: #666; cursor: pointer; font-weight: bold; }
+    .tab.active { color: #1b5e20; border-top: 3px solid #1b5e20; background: #f4fbf4; }
+    .view { display: none; }
+    .view.active { display: block; }
   </style>
+  <script>
+    (function() {
+      var host = 'drive.' + 'google.' + 'com';
+      var logoUrl = 'https://' + host + '/thumbnail?id=17B7ewiFLlvVj-aNHAgSnJ61dkkgFsIfU&sz=w512';
+      document.getElementById('favIcon').href = logoUrl;
+      document.getElementById('appleIcon').href = logoUrl;
+      window.SNT_LOGO_URL = logoUrl;
+    })();
+  </script>
 </head>
 <body>
-  <iframe id="appFrame" src="" allow="clipboard-write"></iframe>
+  <div class="header">
+    <img id="headerLogo" class="header-logo" src="" alt="Логотип">
+    <div class="header-text">
+      <div style="font-size:18px; font-weight:bold;">СНТ «КП Вайя»</div>
+      <div style="font-size:12px; opacity:0.9;">Портал собственника земельного участка</div>
+    </div>
+  </div>
   <script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('sw.js');
-    }
-    var host = 'script.' + 'google.' + 'com';
-    var part1 = '/macros/s/AKfycbzoTsU1CN4MXgU9hn';
-    var part2 = '-lWbtsfy5zBk9K5eEg3szrmBmZV6dvmS0QV6aD4D7CBPVoBogD/exec';
-    document.getElementById('appFrame').src = 'https://' + host + part1 + part2;
+    document.getElementById('headerLogo').src = window.SNT_LOGO_URL;
   </script>
+
+  <div class="container">
+    <div id="view-news" class="view active">
+      <div class="card">
+        <div id="newsLoader" style="text-align:center; color:#666; padding:12px;">Загрузка объявлений...</div>
+        <div id="newsList"></div>
+      </div>
+    </div>
+
+    <div id="view-cab" class="view">
+      <div id="loginCard" class="card">
+        <h3 style="margin-top:0;">Вход в личный кабинет</h3>
+        <label>Номер лицевого счета</label>
+        <input type="text" id="acc" placeholder="Например: 0103120">
+        <label>Фамилия собственника</label>
+        <input type="text" id="sur" placeholder="Например: Иванов">
+        <button id="btn" class="btn" onclick="checkBalance(false)">Войти и показать счет</button>
+        <div id="errBox" class="err"></div>
+      </div>
+
+      <div id="resCard" class="card" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+          <div>
+            <div><strong>Участок №:</strong> <span id="rPlot"></span> | <strong>ЛС:</strong> <span id="rAcc"></span></div>
+            <div style="margin-top:4px;"><strong>Собственник:</strong> <span id="rName"></span></div>
+            <div style="margin-top:4px; font-size:13px; color:#666;">Членский взнос: <span id="rFee"></span> руб./мес.</div>
+          </div>
+          <button class="btn btn-out" onclick="logoutCab()">Сменить</button>
+        </div>
+
+        <h3>1. Членские взносы</h3>
+        <div id="rBadge" class="badge"></div>
+        <div id="rQrBox" class="qr-box" style="display:none;">
+          <div style="font-size:13px; margin-bottom:8px; font-weight:bold;">QR-код для оплаты в приложении банка:</div>
+          <img id="rQrImg" src="" alt="QR" style="width:190px; height:190px;">
+        </div>
+        <table>
+          <thead><tr><th>Период</th><th>Начислено</th><th>Внесено и платежки</th></tr></thead>
+          <tbody id="rTable"></tbody>
+        </table>
+
+        <div id="rTargetSection" style="display:none;">
+          <h3>2. Целевые взносы</h3>
+          <div id="rTargetBadge" class="badge"></div>
+          <table>
+            <thead><tr><th>Объект</th><th>Начислено</th><th>Внесено</th><th>Остаток</th></tr></thead>
+            <tbody id="rTargetTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="view-info" class="view">
+      <div class="card">
+        <h3 style="margin-top:0;">Правление и контакты</h3>
+        <p style="font-size:14px; line-height:1.5;">
+          <strong>Председатель СНТ «КП Вайя»:</strong> Мостовский А.Н.<br>
+          Телефон: <a href="tel:+79312613388" style="color:#1b5e20; font-weight:bold;">+7 (931) 261-33-88</a>
+        </p>
+        <h3>Порядок оплаты и реквизиты</h3>
+        <p style="font-size:13px; line-height:1.5; background:#f8f9fa; padding:10px; border-radius:8px;">
+          Членский взнос: <strong>6 500 руб.</strong> (оплата до 15 числа месяца).<br>
+          Получатель: <strong>СНТ КП Вайя</strong> | ИНН: <strong>4705064730</strong><br>
+          Р/с: <strong>40703810655400000166</strong> в Северо-Западном банке ПАО Сбербанк<br>
+          БИК: <strong>044030653</strong> | К/с: <strong>30101810500000000653</strong>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabbar">
+    <div id="tab-news" class="tab active" onclick="switchTab('news')">Объявления</div>
+    <div id="tab-cab" class="tab" onclick="switchTab('cab')">Мой счет</div>
+    <div id="tab-info" class="tab" onclick="switchTab('info')">Контакты</div>
+  </div>
+
+  <?!= include('Кабинет_Скрипт'); ?>
 </body>
 </html>
