@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <title>СНТ «КП Вайя» — Портал собственника</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" type="image/png" href="logo.png">
-  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="logo.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="logo.png">
   <meta name="theme-color" content="#1b5e20">
   <style>
     html, body {
@@ -28,6 +28,9 @@
 <body>
   <iframe id="appFrame" src="" allow="clipboard-write"></iframe>
   <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js');
+    }
     var host = 'script.' + 'google.' + 'com';
     var part1 = '/macros/s/AKfycbzoTsU1CN4MXgU9hn';
     var part2 = '-lWbtsfy5zBk9K5eEg3szrmBmZV6dvmS0QV6aD4D7CBPVoBogD/exec';
