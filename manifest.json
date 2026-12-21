@@ -1,5 +1,5 @@
 {
-  "id": "/Portal/v5",
+  "id": "/Portal/v6",
   "name": "СНТ «КП Вайя»",
   "short_name": "СНТ КП Вайя",
   "start_url": "/Portal/",
@@ -9,10 +9,16 @@
   "theme_color": "#1b5e20",
   "icons": [
     {
-      "src": "Logo.png?v=5",
+      "src": "Logo.png?v=6",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "Logo.png?v=6",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
