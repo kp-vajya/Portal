@@ -1,15 +1,15 @@
 {
-  "id": "/Portal/v4",
-  "name": "СНТ «КП Вайя» — Портал собственника",
+  "id": "/Portal/v5",
+  "name": "СНТ «КП Вайя»",
   "short_name": "СНТ КП Вайя",
   "start_url": "/Portal/",
   "scope": "/Portal/",
   "display": "standalone",
-  "background_color": "#1b5e20",
+  "background_color": "#eef2f5",
   "theme_color": "#1b5e20",
   "icons": [
     {
-      "src": "Logo.png?v=4",
+      "src": "Logo.png?v=5",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
