@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <title>СНТ «КП Вайя»</title>
-  <link rel="manifest" href="manifest.json?v=6">
-  <link rel="icon" type="image/png" sizes="512x512" href="Logo.png?v=6">
-  <link rel="apple-touch-icon" sizes="180x180" href="Logo.png?v=6">
-  <link rel="apple-touch-icon" sizes="512x512" href="Logo.png?v=6">
+  <link rel="manifest" href="manifest.json?v=7">
+  <link rel="icon" type="image/png" sizes="512x512" href="Logo.png?v=7">
+  <link rel="apple-touch-icon" sizes="180x180" href="Logo.png?v=7">
+  <link rel="apple-touch-icon" sizes="512x512" href="Logo.png?v=7">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="СНТ КП Вайя">
@@ -69,7 +69,7 @@
 </head>
 <body>
   <div class="card">
-    <img class="logo" src="Logo.png?v=6" alt="СНТ КП Вайя">
+    <img class="logo" src="Logo.png?v=7" alt="СНТ КП Вайя">
     <h1>СНТ «КП Вайя»</h1>
     <p>Официальный портал правления и личный кабинет собственника</p>
     <button id="goBtn" class="btn" onclick="openPortal()">Войти в портал</button>
@@ -89,12 +89,6 @@
 
     function openPortal() {
       window.location.href = targetUrl;
-    }
-
-    var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-    if (isStandalone) {
-      document.getElementById('goBtn').innerText = 'Загрузка портала...';
-      window.location.replace(targetUrl);
     }
   </script>
 </body>
