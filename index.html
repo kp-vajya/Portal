@@ -90,6 +90,12 @@
     function openPortal() {
       window.location.href = targetUrl;
     }
+
+    var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    if (isStandalone) {
+      document.getElementById('goBtn').innerText = 'Загрузка портала...';
+      window.location.replace(targetUrl);
+    }
   </script>
 </body>
 </html>
