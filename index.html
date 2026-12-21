@@ -2,39 +2,81 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>СНТ «КП Вайя» — Портал собственника</title>
-  <link rel="manifest" href="manifest.json?v=4">
-  <link rel="icon" type="image/png" sizes="512x512" href="Logo.png?v=4">
-  <link rel="apple-touch-icon" sizes="512x512" href="Logo.png?v=4">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>СНТ «КП Вайя»</title>
+  <link rel="manifest" href="manifest.json?v=5">
+  <link rel="icon" type="image/png" sizes="512x512" href="Logo.png?v=5">
+  <link rel="apple-touch-icon" sizes="180x180" href="Logo.png?v=5">
+  <link rel="apple-touch-icon" sizes="512x512" href="Logo.png?v=5">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="СНТ КП Вайя">
   <meta name="theme-color" content="#1b5e20">
   <style>
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      background: #1b5e20;
-      color: #fff;
-      font-family: Arial, sans-serif;
+      background: #eef2f5;
+      color: #222;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      height: 100vh;
+      min-height: 100vh;
+      padding: 20px;
       text-align: center;
     }
-    img {
-      width: 72px;
-      height: 72px;
-      border-radius: 16px;
+    .card {
       background: #fff;
-      padding: 6px;
+      border-radius: 18px;
+      padding: 28px 22px;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    }
+    .logo {
+      width: 110px;
+      height: 110px;
+      border-radius: 22px;
       margin-bottom: 14px;
+      object-fit: contain;
+    }
+    h1 { font-size: 22px; margin: 0 0 6px 0; color: #1b5e20; }
+    p { font-size: 14px; color: #555; line-height: 1.45; margin: 0 0 20px 0; }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      background: #2e7d32;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+    }
+    .hint {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid #eee;
+      font-size: 12px;
+      color: #666;
+      line-height: 1.4;
     }
   </style>
 </head>
 <body>
-  <img src="Logo.png?v=4" alt="СНТ КП Вайя">
-  <div style="font-size:18px; font-weight:bold;">СНТ «КП Вайя»</div>
-  <div style="font-size:14px; opacity:0.9; margin-top:6px;">Переход в портал собственника...</div>
+  <div class="card">
+    <img class="logo" src="Logo.png?v=5" alt="СНТ КП Вайя">
+    <h1>СНТ «КП Вайя»</h1>
+    <p>Официальный портал правления и личный кабинет собственника</p>
+    <button id="goBtn" class="btn" onclick="openPortal()">Войти в портал</button>
+    <div class="hint">
+      Чтобы сохранить иконку с гербом СНТ на экран телефона, нажмите кнопку меню браузера (или «Поделиться» в Safari) и выберите <strong>«На экран „Домой“»</strong> / <strong>«Добавить на главный экран»</strong>.
+    </div>
+  </div>
 
   <script>
     if ('serviceWorker' in navigator) {
@@ -43,7 +85,18 @@
     var host = 'script.' + 'google.' + 'com';
     var part1 = '/macros/s/AKfycbwl2b4ZgXeTYRz4_VropAvNSMM5WE8lE9ijessK4JEFvy_n2uf8A-ulZiMJF36cYdeO';
     var part2 = '/exec';
-    window.location.replace('https://' + host + part1 + part2);
+    var targetUrl = 'https://' + host + part1 + part2;
+
+    function openPortal() {
+      window.location.href = targetUrl;
+    }
+
+    // Если открыто уже с установленной иконки рабочего стола — переходим сразу без нажатия кнопки
+    var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    if (isStandalone) {
+      document.getElementById('goBtn').innerText = 'Загрузка портала...';
+      window.location.replace(targetUrl);
+    }
   </script>
 </body>
 </html>
